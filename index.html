@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contractor Online Presence Check | Next Level Solutions</title>
+<meta name="description" content="Answer 12 quick questions and see where missed calls, Google reviews, slow estimates and your website may be costing you jobs. Free, takes about 3 minutes.">
+<meta name="theme-color" content="#0F2A43">
+<style>
+:root{
+  --navy:#0F2A43; --ink:#16212c; --muted:#4a5866; --line:#d5dce3; --bg:#f6f8fa; --card:#ffffff;
+  --accent:#B83E0B; --accent-dark:#962f06; --focus:#0b57d0;
+  --good:#1b6e3c; --warn:#8a5a00; --bad:#a4262c;
+  --good-bg:#e6f4ea; --warn-bg:#fdf3dc; --bad-bg:#fbe9ea;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 56px}
+header.top{background:var(--navy);color:#fff;padding:28px 16px 32px}
+header.top .wrap{padding-bottom:0}
+.brand{font-weight:700;letter-spacing:.02em;font-size:15px;text-transform:uppercase;opacity:.95}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.15;margin:10px 0 10px}
+header.top p{margin:0;max-width:56ch;font-size:18px}
+h2{font-size:21px;line-height:1.25;margin:34px 0 4px;color:var(--navy)}
+.area-note{margin:0 0 12px;color:var(--muted);font-size:15px}
+fieldset.q{border:1px solid var(--line);background:var(--card);border-radius:12px;margin:0 0 14px;padding:16px 16px 6px}
+fieldset.q legend{font-weight:650;float:left;width:100%;padding:0;margin:0 0 12px}
+fieldset.q legend+*{clear:both}
+fieldset.q,.field input,.consent input{scroll-margin-top:96px}
+.hint{display:block;font-weight:400;color:var(--muted);font-size:15px;margin-top:2px}
+.opt{display:flex;gap:12px;align-items:flex-start;min-height:48px;padding:10px 12px;margin:0 0 10px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.opt:hover{border-color:var(--navy)}
+.opt input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--navy)}
+.opt:has(input:checked){border-color:var(--navy);background:#eef3f8;box-shadow:inset 0 0 0 1px var(--navy)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.progress-text{font-size:15px;color:var(--muted);margin:0 0 6px}
+.bar{height:8px;background:#dfe5eb;border-radius:99px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--navy);width:0;transition:width .25s}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 16px;margin-top:30px}
+.contact h2{margin-top:0}
+.field{margin:0 0 16px}
+.field label{display:block;font-weight:600;margin-bottom:4px}
+.field input[type=text],.field input[type=email]{width:100%;font:inherit;padding:12px;border:1px solid #6b7886;border-radius:8px;min-height:48px;background:#fff;color:var(--ink)}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:6px 0 16px}
+.consent input{flex:none;width:22px;height:22px;margin-top:3px;accent-color:var(--navy)}
+.consent label{font-size:15px}
+.err{color:var(--bad);font-size:15px;margin:4px 0 0;font-weight:600}
+.err-summary{border:2px solid var(--bad);background:var(--bad-bg);border-radius:10px;padding:12px 14px;margin:16px 0}
+.err-summary p{margin:0 0 6px;font-weight:700}
+.err-summary ul{margin:0;padding-left:20px}
+.err-summary a{color:var(--bad)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button,.btn{font:inherit;font-weight:700;border-radius:10px;border:0;padding:14px 22px;min-height:52px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.primary{background:var(--accent);color:#fff;width:100%}
+.primary:hover{background:var(--accent-dark)}
+.primary[disabled]{opacity:.7;cursor:wait}
+.secondary{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.small{font-size:14px;color:var(--muted)}
+.preview-banner{background:#fff4c2;border:2px solid #c9a400;color:#4a3b00;padding:10px 14px;border-radius:8px;margin:14px 0;font-size:15px}
+/* results */
+#results{display:none}
+#results h2:focus{outline:none}
+.overall{background:var(--navy);color:#fff;border-radius:14px;padding:22px 20px;margin:18px 0}
+.overall .num{font-size:56px;font-weight:800;line-height:1}
+.overall .num small{font-size:22px;font-weight:600;opacity:.85}
+.overall .label{font-size:20px;font-weight:700;margin:8px 0 6px}
+.overall p{margin:0}
+.slip{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:14px 16px;margin:0 0 20px}
+.slip h3{margin:0 0 6px;font-size:18px}
+.slip ol{margin:0;padding-left:22px}
+.area{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+.area-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.area h3{margin:0;font-size:18px}
+.score{font-weight:800;font-size:20px}
+.pill{display:inline-block;font-size:14px;font-weight:700;border-radius:99px;padding:2px 10px;margin:6px 0}
+.pill.good{background:var(--good-bg);color:var(--good)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.meter{height:10px;background:#dfe5eb;border-radius:99px;overflow:hidden;margin:6px 0 10px}
+.meter>span{display:block;height:100%}
+.meter .good{background:var(--good)} .meter .warn{background:#9a6700} .meter .bad{background:var(--bad)}
+.fix{margin:8px 0 0;padding:10px 12px;background:#f1f5f9;border-radius:8px}
+.fix strong{display:block;margin-bottom:2px}
+.cta{background:var(--card);border:2px solid var(--navy);border-radius:14px;padding:22px 18px;margin:26px 0;text-align:center}
+.cta p{margin:0 0 14px;font-size:19px;font-weight:600}
+.cta .btn{background:var(--accent);color:#fff;width:100%;max-width:420px}
+.cta .btn:hover{background:var(--accent-dark)}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.bar>span{transition:none}}
+@media (min-width:600px){.primary{width:auto;min-width:260px}}
+noscript .wrap{padding-top:20px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Next Level Solutions</div>
+    <h1>Where are you losing jobs?</h1>
+    <p>Answer 12 quick questions. You get a score for each part of your online presence and one practical fix for every weak spot. Free, and about 3 minutes.</p>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <noscript><p><strong>This check needs JavaScript turned on to work.</strong> To get a free audit without it, book a time here: <a href="https://calendar.app.google/TpYPrpAood3G5P3k9">book a free audit</a>.</p></noscript>
+  <div id="preview-banner" class="preview-banner" hidden>Preview mode. Answers are not being saved yet because the form connection is not set up.</div>
+
+  <section id="quiz" aria-labelledby="quiz-title">
+    <h2 id="quiz-title" class="sr-only" style="position:absolute;left:-9999px">Questions</h2>
+    <div class="progress" role="group" aria-label="Progress">
+      <p class="progress-text" id="progress-text" aria-live="polite">0 of 12 answered</p>
+      <div class="bar" aria-hidden="true"><span id="progress-bar"></span></div>
+    </div>
+    <form id="audit-form" novalidate autocomplete="on">
+      <div id="questions"></div>
+
+      <section class="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Where should we send your results?</h2>
+        <p class="area-note">You see your results on the next screen. We ask so we can follow up with you.</p>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="e-name">
+          <p class="err" id="e-name" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-business">Business name</label>
+          <input type="text" id="f-business" name="business" autocomplete="organization" required aria-describedby="e-business">
+          <p class="err" id="e-business" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
+          <p class="err" id="e-email" hidden></p>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="f-site" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="consent">
+          <input type="checkbox" id="f-consent" name="consent" required aria-describedby="e-consent">
+          <label for="f-consent">I agree that Next Level Solutions may email me a follow-up about my results. I can opt out at any time.</label>
+        </div>
+        <p class="err" id="e-consent" hidden></p>
+        <div id="err-summary" class="err-summary" role="alert" tabindex="-1" hidden></div>
+        <button type="submit" class="primary" id="submit-btn">See my results</button>
+      </section>
+    </form>
+  </section>
+
+  <section id="results" aria-labelledby="results-title">
+    <h2 id="results-title" tabindex="-1">Your results</h2>
+    <div id="results-body"></div>
+  </section>
+
+  <footer>
+    <p class="small">This check is a starting point based only on your answers. It is not a measurement of your actual results. We use your details only to follow up about this check, and you can opt out of emails at any time.</p>
+    <p class="small">Next Level Solutions</p>
+  </footer>
+</main>
+
+<script>
+/* ===== CONFIG: filled in by tools/configure.py. Leave as is until then. ===== */
+var CONFIG = {
+  formAction: "",
+  fields: { name: "", business: "", email: "", overall: "", areas: "", answers: "" },
+  bookingUrl: "https://calendar.app.google/TpYPrpAood3G5P3k9"
+};
+/* ===== END CONFIG ===== */
+
+/* CORE:START */
+var AREAS = [
+  { id: "calls", name: "Missed calls and after-hours answering", order: 1 },
+  { id: "reviews", name: "Google reviews", order: 3 },
+  { id: "maps", name: "Google Maps and Business Profile", order: 4 },
+  { id: "estimates", name: "Estimate follow-up", order: 2 },
+  { id: "website", name: "Website", order: 5 },
+  { id: "booking", name: "Online booking", order: 6 },
+  { id: "social", name: "Social media", order: 7 }
+];
+
+var QUESTIONS = [
+  { id: "q1", area: "calls", short: "Call while on a job",
+    text: "You are on a job and a call comes in that you cannot take. What usually happens?",
+    options: [
+      { pts: 3, label: "Someone else picks up, or a text goes out right away so the caller is not left hanging", short: "Answered or auto text right away" },
+      { pts: 2, label: "It goes to voicemail and I call back within the hour", short: "Voicemail, call back within the hour" },
+      { pts: 1, label: "It goes to voicemail and I call back later that day or the next day", short: "Voicemail, call back later or next day" },
+      { pts: 0, label: "It rings out, or I often do not call back", short: "Rings out or rarely called back" } ],
+    fix: "Set up a text reply you can send in one tap when you cannot answer. Most smartphones let you send a quick message when you decline a call. Something like \"Sorry I missed you, I am on a job. What do you need, and when is a good time to call?\" Then set a daily time, such as lunch, to return every missed call." },
+  { id: "q2", area: "calls", short: "After hours",
+    text: "A customer calls or messages after hours or on a weekend. What happens?",
+    options: [
+      { pts: 3, label: "A person, a service or an automatic reply responds that same evening", short: "Reply same evening" },
+      { pts: 2, label: "Voicemail with a clear greeting, and I reply first thing next morning", short: "Clear greeting, reply next morning" },
+      { pts: 1, label: "Voicemail without a clear greeting, and I get to it when I can", short: "Plain voicemail, slow reply" },
+      { pts: 0, label: "Nothing is set up and these calls often go unanswered", short: "Nothing set up" } ],
+    fix: "Record a voicemail greeting that gives your hours, promises a call back first thing the next business day, and asks callers to leave their name, the address and what they need. Put the same hours on your Google Business Profile and your website so customers know what to expect." },
+  { id: "q3", area: "reviews", short: "Review count",
+    text: "About how many Google reviews does your business have?",
+    hint: "Search your business name on Google and look at the number beside the stars.",
+    options: [
+      { pts: 3, label: "50 or more", short: "50 or more" },
+      { pts: 2, label: "20 to 49", short: "20 to 49" },
+      { pts: 1, label: "5 to 19", short: "5 to 19" },
+      { pts: 0, label: "Fewer than 5, or I am not sure", short: "Under 5 or unsure" } ],
+    fix: "Send every happy customer your Google review link by text on the day you finish the job, while the work is fresh. Your Google Business Profile has an option to share a review link, and the wording of that option can change, so look for \"ask for reviews\" or \"get more reviews\"." },
+  { id: "q4", area: "reviews", short: "Latest review",
+    text: "When did your most recent Google review come in?",
+    options: [
+      { pts: 3, label: "Within the last month", short: "Within a month" },
+      { pts: 2, label: "One to three months ago", short: "1 to 3 months ago" },
+      { pts: 1, label: "Three to twelve months ago", short: "3 to 12 months ago" },
+      { pts: 0, label: "More than a year ago, or I am not sure", short: "Over a year or unsure" } ],
+    fix: "Pick the last five customers you finished work for and send each of them your review link today. Then add \"send review link\" to your job-closing checklist so fresh reviews keep coming in without extra effort." },
+  { id: "q5", area: "reviews", short: "Review replies",
+    text: "Do you reply to your Google reviews?",
+    options: [
+      { pts: 3, label: "Yes, to nearly all of them, good and bad", short: "Reply to nearly all" },
+      { pts: 2, label: "To most of the good ones, but rarely to the bad ones", short: "Mostly good ones only" },
+      { pts: 1, label: "Only now and then", short: "Now and then" },
+      { pts: 0, label: "Never, or I am not sure how", short: "Never or unsure how" } ],
+    fix: "Once a week, spend ten minutes replying to every review. Thank the customer by first name and mention the kind of job. For a complaint, stay calm, thank them, say you want to make it right, and offer a phone call. Keep it short and never argue in public." },
+  { id: "q6", area: "maps", short: "Google Business Profile",
+    text: "How does your Google Business Profile look?",
+    hint: "Tip: on your phone, search your main service and your city in Google Maps, for example \"roof repair Fort Wayne\", and see whether you appear.",
+    options: [
+      { pts: 3, label: "Claimed and complete, with hours, services, service area and recent photos, and I show up when I search my service and city", short: "Claimed and complete, shows up" },
+      { pts: 2, label: "Claimed with the basics, but missing photos, services or recent updates", short: "Claimed, basics only" },
+      { pts: 1, label: "There is a listing, but I have not claimed or updated it", short: "Listing not claimed or updated" },
+      { pts: 0, label: "I have no listing, or I do not know", short: "No listing or unsure" } ],
+    fix: "Claim or finish your free Google Business Profile. Search \"Google Business Profile\" and sign in with a Google account. Pick the right main category, list each service, add the towns you serve, confirm your hours, and upload ten real photos of finished jobs. Then add one new photo or post a month." },
+  { id: "q7", area: "estimates", short: "Estimate speed",
+    text: "After someone asks for an estimate, how fast do they usually get it?",
+    options: [
+      { pts: 3, label: "The same day", short: "Same day" },
+      { pts: 2, label: "Within two or three days", short: "2 to 3 days" },
+      { pts: 1, label: "About a week", short: "About a week" },
+      { pts: 0, label: "Often longer than a week", short: "Over a week" } ],
+    fix: "Set one simple rule. Every estimate request gets a reply with a visit time the same business day, and the written quote goes out within 24 hours of the visit. A plain one-page quote sent fast beats a polished one sent late." },
+  { id: "q8", area: "estimates", short: "Estimate follow-up",
+    text: "A customer gets your estimate and then goes quiet. What do you do?",
+    options: [
+      { pts: 3, label: "I follow up at least twice on a set schedule", short: "Two or more follow-ups" },
+      { pts: 2, label: "I follow up once", short: "One follow-up" },
+      { pts: 1, label: "Only if I happen to remember", short: "Only if I remember" },
+      { pts: 0, label: "Nothing, I wait for them to call", short: "Nothing" } ],
+    fix: "Use a three-touch rule. Send a check-in two days after the estimate, another at about a week, and a last friendly note at about two weeks. A message you can copy and reuse is \"Hi [Name], checking in on the estimate for [job]. Happy to answer questions or adjust the scope.\" Keep the customers you are chasing on one simple list." },
+  { id: "q9", area: "website", short: "Website age",
+    text: "How current is your website?",
+    hint: "A Facebook page on its own counts as no website here.",
+    options: [
+      { pts: 3, label: "Built or updated in the last two years", short: "Updated in last 2 years" },
+      { pts: 2, label: "Three to five years old, and still accurate", short: "3 to 5 years, accurate" },
+      { pts: 1, label: "More than five years old, or I cannot remember the last update", short: "Over 5 years or unsure" },
+      { pts: 0, label: "I do not have a website", short: "No website" } ],
+    fix: "Make sure a visitor can see three things in five seconds, what you do, where you work and how to call you. Check your site against that list and fix whatever is missing. If you have no site, a simple one-page site with those three things, your reviews and a few real job photos is a solid start." },
+  { id: "q10", area: "website", short: "Website on a phone",
+    text: "Open your website on your phone. What happens?",
+    options: [
+      { pts: 3, label: "It loads fast, the text is easy to read, and I can tap to call or ask for a quote", short: "Fast, readable, tap to call" },
+      { pts: 2, label: "It works, but it is slow, the text is small, or there is no tap-to-call button", short: "Works but slow or no tap to call" },
+      { pts: 1, label: "I have to pinch and zoom, or things overlap", short: "Pinch and zoom or overlap" },
+      { pts: 0, label: "I have not checked, or I have no website", short: "Not checked or no website" } ],
+    fix: "Add a tap-to-call button at the top of every page and a short quote request form. Then test your site on your own phone and on a friend's phone, on mobile data and not just wifi. Most website builders have a mobile preview you can use to fix anything that looks off." },
+  { id: "q11", area: "booking", short: "Online booking",
+    text: "How can a new customer book or request your service online?",
+    options: [
+      { pts: 3, label: "An online booking or scheduling page that works any time of day", short: "Online booking page" },
+      { pts: 2, label: "A request form that I answer within a day", short: "Request form, answered in a day" },
+      { pts: 1, label: "A contact form, but I do not check it often", short: "Contact form, checked rarely" },
+      { pts: 0, label: "Phone only, there is no way to request service online", short: "Phone only" } ],
+    fix: "Add a \"Request an estimate\" form with four fields, name, phone, address or zip, and what they need. Send each submission to your phone as an email or text so you see it right away. Add the link to your Google Business Profile and your social pages too." },
+  { id: "q12", area: "social", short: "Social media",
+    text: "How active are your social media pages, such as Facebook or Instagram?",
+    options: [
+      { pts: 3, label: "I post at least weekly and reply to messages", short: "Weekly posts, replies to messages" },
+      { pts: 2, label: "I post a couple of times a month", short: "A couple of posts a month" },
+      { pts: 1, label: "I rarely post, and my last post was months ago", short: "Rarely, months since last post" },
+      { pts: 0, label: "I have none, or I have abandoned them", short: "None or abandoned" } ],
+    fix: "Once a week, take two photos at a finished job, with the customer's okay, and post them with the town and the type of work. It takes about fifteen minutes. Check your messages once a day so no customer is left waiting." }
+];
+
+var STRONG = 75, MID = 50;
+
+function bandFor(score) {
+  if (score >= STRONG) return { key: "good", label: "Strong" };
+  if (score >= MID) return { key: "warn", label: "Needs attention" };
+  return { key: "bad", label: "Likely losing jobs here" };
+}
+
+/* answers: { q1: 0..3, ... } using option points. Returns scores and fixes. */
+function computeResults(answers) {
+  var areaResults = AREAS.map(function (a) {
+    var qs = QUESTIONS.filter(function (q) { return q.area === a.id; });
+    var got = 0, max = 0, weakest = null;
+    qs.forEach(function (q) {
+      var p = answers[q.id];
+      got += p; max += 3;
+      if (p < 3 && (weakest === null || p < answers[weakest.id])) weakest = q;
+    });
+    var score = Math.round((got / max) * 100);
+    return { id: a.id, name: a.name, order: a.order, score: score, band: bandFor(score), fix: weakest ? weakest.fix : null };
+  });
+  var overall = Math.round(areaResults.reduce(function (s, r) { return s + r.score; }, 0) / areaResults.length);
+  var slips = areaResults.filter(function (r) { return r.score < STRONG; })
+    .sort(function (x, y) { return x.score - y.score || x.order - y.order; })
+    .slice(0, 3);
+  var headline;
+  if (overall >= 80) headline = "Strong overall, with a few small gaps worth closing.";
+  else if (overall >= 60) headline = "A decent base, with clear gaps that are likely costing you some jobs.";
+  else if (overall >= 40) headline = "You are likely losing jobs in several places.";
+  else headline = "Several gaps are likely costing you jobs right now.";
+  return { overall: overall, overallBand: bandFor(overall), headline: headline, areas: areaResults, slips: slips };
+}
+/* CORE:END */
+
+/* Text that goes to the form sheet */
+function buildPayload(answers, res, contact, ref) {
+  var areaText = res.areas.map(function (r) { return r.name + " " + r.score; }).join(" | ");
+  var gaps = res.slips.length ? res.slips.map(function (r) { return r.name; }).join(", ") : "none below 75";
+  var ans = QUESTIONS.map(function (q, i) {
+    var opt = q.options.filter(function (o) { return o.pts === answers[q.id]; })[0];
+    return (i + 1) + ". " + q.short + " = " + opt.short;
+  }).join(" | ");
+  if (ref) ans += " | ref=" + ref;
+  return {
+    name: contact.name, business: contact.business, email: contact.email,
+    overall: String(res.overall),
+    areas: areaText + " | Biggest gaps: " + gaps,
+    answers: ans
+  };
+}
+
+(function () {
+  if (typeof document === "undefined") return;
+  var qWrap = document.getElementById("questions");
+  var form = document.getElementById("audit-form");
+  var answers = {};
+
+  // Build questions grouped by area, in questionnaire order
+  var seen = {};
+  QUESTIONS.forEach(function (q, idx) {
+    if (!seen[q.area]) {
+      seen[q.area] = true;
+      var a = AREAS.filter(function (x) { return x.id === q.area; })[0];
+      var h = document.createElement("h2");
+      h.textContent = a.name;
+      qWrap.appendChild(h);
+    }
+    var fs = document.createElement("fieldset");
+    fs.className = "q"; fs.id = "fs-" + q.id;
+    var lg = document.createElement("legend");
+    lg.appendChild(document.createTextNode((idx + 1) + ". " + q.text));
+    if (q.hint) { var hs = document.createElement("span"); hs.className = "hint"; hs.textContent = q.hint; lg.appendChild(hs); }
+    fs.appendChild(lg);
+    q.options.forEach(function (o, oi) {
+      var lab = document.createElement("label"); lab.className = "opt";
+      var inp = document.createElement("input"); inp.type = "radio"; inp.name = q.id; inp.value = String(o.pts);
+      inp.id = q.id + "-" + oi;
+      inp.addEventListener("change", function () { answers[q.id] = o.pts; clearQErr(q.id); updateProgress(); });
+      var sp = document.createElement("span"); sp.textContent = o.label;
+      lab.appendChild(inp); lab.appendChild(sp); fs.appendChild(lab);
+    });
+    var er = document.createElement("p"); er.className = "err"; er.id = "e-" + q.id; er.hidden = true; fs.appendChild(er);
+    qWrap.appendChild(fs);
+  });
+
+  function clearQErr(id) { var e = document.getElementById("e-" + id); if (e) { e.hidden = true; e.textContent = ""; } }
+  function updateProgress() {
+    var n = Object.keys(answers).length;
+    document.getElementById("progress-text").textContent = n + " of " + QUESTIONS.length + " answered";
+    document.getElementById("progress-bar").style.width = (n / QUESTIONS.length * 100) + "%";
+  }
+
+  var configured = !!(CONFIG.formAction && CONFIG.fields.name && CONFIG.fields.business && CONFIG.fields.email &&
+    CONFIG.fields.overall && CONFIG.fields.areas && CONFIG.fields.answers);
+  if (!configured) document.getElementById("preview-banner").hidden = false;
+
+  var params = new URLSearchParams(location.search);
+  var ref = (params.get("ref") || params.get("src") || "").replace(/[^\w\-\.]/g, "").slice(0, 40);
+
+  function setErr(id, msg, inputId) {
+    var e = document.getElementById(id); e.textContent = msg; e.hidden = false;
+    if (inputId) { var i = document.getElementById(inputId); if (i) i.setAttribute("aria-invalid", "true"); }
+  }
+  function clearErr(id, inputId) {
+    var e = document.getElementById(id); e.textContent = ""; e.hidden = true;
+    if (inputId) { var i = document.getElementById(inputId); if (i) i.removeAttribute("aria-invalid"); }
+  }
+
+  function validate() {
+    var problems = [];
+    QUESTIONS.forEach(function (q, i) {
+      if (answers[q.id] === undefined) {
+        setErr("e-" + q.id, "Please choose an answer.");
+        problems.push({ text: "Question " + (i + 1), target: q.id + "-0" });
+      } else clearQErr(q.id);
+    });
+    var name = document.getElementById("f-name").value.trim();
+    var biz = document.getElementById("f-business").value.trim();
+    var email = document.getElementById("f-email").value.trim();
+    var consent = document.getElementById("f-consent").checked;
+    if (!name) { setErr("e-name", "Please enter your name.", "f-name"); problems.push({ text: "Your name", target: "f-name" }); } else clearErr("e-name", "f-name");
+    if (!biz) { setErr("e-business", "Please enter your business name.", "f-business"); problems.push({ text: "Business name", target: "f-business" }); } else clearErr("e-business", "f-business");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setErr("e-email", "Please enter a valid email address.", "f-email"); problems.push({ text: "Email", target: "f-email" }); } else clearErr("e-email", "f-email");
+    if (!consent) { setErr("e-consent", "Please tick the box to continue.", "f-consent"); problems.push({ text: "Follow-up email agreement", target: "f-consent" }); } else clearErr("e-consent", "f-consent");
+    return { problems: problems, contact: { name: name, business: biz, email: email } };
+  }
+
+  function showSummary(problems) {
+    var box = document.getElementById("err-summary");
+    box.innerHTML = "";
+    var p = document.createElement("p"); p.textContent = "Please fix " + problems.length + (problems.length === 1 ? " item" : " items") + " to see your results."; box.appendChild(p);
+    var ul = document.createElement("ul");
+    problems.forEach(function (pr) {
+      var li = document.createElement("li"); var a = document.createElement("a"); a.href = "#" + pr.target; a.textContent = pr.text;
+      a.addEventListener("click", function (ev) { ev.preventDefault(); var t = document.getElementById(pr.target); if (t) { t.focus(); t.scrollIntoView({ block: "center" }); } });
+      li.appendChild(a); ul.appendChild(li);
+    });
+    box.appendChild(ul); box.hidden = false;
+  }
+
+  function submitToForm(payload) {
+    if (!configured) return;
+    var body = new URLSearchParams();
+    Object.keys(CONFIG.fields).forEach(function (k) { body.append(CONFIG.fields[k], payload[k]); });
+    try {
+      fetch(CONFIG.formAction, { method: "POST", mode: "no-cors", keepalive: true,
+        headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() }).catch(function () {});
+    } catch (e) { /* results still show */ }
+  }
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+  function renderResults(res, contact) {
+    var body = document.getElementById("results-body");
+    body.innerHTML = "";
+    var first = contact.name.split(/\s+/)[0];
+    body.appendChild(el("p", "", first + ", here is how " + contact.business + " scored. This is based only on your answers."));
+
+    var ov = el("div", "overall");
+    var num = el("div", "num"); num.appendChild(document.createTextNode(String(res.overall))); num.appendChild(el("small", "", " out of 100"));
+    ov.appendChild(el("p", "", "Overall score")); ov.appendChild(num);
+    ov.appendChild(el("div", "label", res.overallBand.label === "Strong" ? "Strong overall" : res.overallBand.label === "Needs attention" ? "Room to grow" : "Big gaps to close"));
+    ov.appendChild(el("p", "", res.headline));
+    body.appendChild(ov);
+
+    var slip = el("div", "slip");
+    if (res.slips.length) {
+      slip.appendChild(el("h3", "", "Where jobs are most likely slipping away"));
+      var ol = el("ol");
+      res.slips.forEach(function (r) { ol.appendChild(el("li", "", r.name + " (" + r.score + " out of 100)")); });
+      slip.appendChild(ol);
+    } else {
+      slip.appendChild(el("h3", "", "No major gaps showed up"));
+      slip.appendChild(el("p", "", "Every area scored well. The small tune-ups below can still help."));
+    }
+    body.appendChild(slip);
+
+    body.appendChild(el("h2", "", "Your score by area"));
+    res.areas.forEach(function (r) {
+      var card = el("div", "area");
+      var head = el("div", "area-head");
+      head.appendChild(el("h3", "", r.name));
+      head.appendChild(el("span", "score", r.score + " out of 100"));
+      card.appendChild(head);
+      card.appendChild(el("span", "pill " + r.band.key, r.band.label));
+      var m = el("div", "meter"); m.setAttribute("aria-hidden", "true");
+      var f = el("span", r.band.key); f.style.width = Math.max(r.score, 3) + "%"; m.appendChild(f); card.appendChild(m);
+      if (r.fix) {
+        var fx = el("div", "fix");
+        fx.appendChild(el("strong", "", r.band.key === "good" ? "A small tune-up" : "One fix to start with"));
+        fx.appendChild(el("span", "", r.fix));
+        card.appendChild(fx);
+      } else {
+        card.appendChild(el("p", "", "Nothing to fix here. Keep doing what you are doing."));
+      }
+      body.appendChild(card);
+    });
+
+    var cta = el("div", "cta");
+    cta.appendChild(el("p", "", "Want a second set of eyes on this? Book a free audit and we will go through your results together and map out what to fix first."));
+    var a = el("a", "btn", "Book my free audit"); a.href = CONFIG.bookingUrl; a.target = "_blank"; a.rel = "noopener";
+    cta.appendChild(a); body.appendChild(cta);
+
+    var again = el("button", "secondary", "Start over"); again.type = "button";
+    again.addEventListener("click", function () { location.reload(); });
+    body.appendChild(again);
+
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("results").style.display = "block";
+    var t = document.getElementById("results-title"); t.scrollIntoView(); t.focus();
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    document.getElementById("err-summary").hidden = true;
+    var v = validate();
+    if (v.problems.length) {
+      showSummary(v.problems);
+      var box = document.getElementById("err-summary"); box.scrollIntoView({ block: "center" }); box.focus();
+      return;
+    }
+    var res = computeResults(answers);
+    var spam = document.getElementById("f-site").value.trim() !== "";
+    var btn = document.getElementById("submit-btn"); btn.disabled = true;
+    if (!spam) submitToForm(buildPayload(answers, res, v.contact, ref));
+    renderResults(res, v.contact);
+  });
+})();
+</script>
+</body>
+</html>
